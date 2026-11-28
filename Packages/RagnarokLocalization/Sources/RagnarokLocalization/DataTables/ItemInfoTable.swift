@@ -31,20 +31,27 @@ final public class ItemInfoTable {
         let language = identifiers.lazy.compactMap { tag in
             available.first { $0.caseInsensitiveCompare(tag) == .orderedSame }
         }.first ?? Bundle.preferredLocalizations(from: available, forPreferences: [locale.identifier]).first
-        guard let language,
-              let directory = resources.url(forResource: language, withExtension: "lproj"),
-              let url = Bundle(url: directory)?.url(forResource: "ItemInfo", withExtension: "json") else {
-            self.itemInfosByID = [:]
-            return
+        let primary = language.flatMap { Self.load(resources, language: $0) } ?? [:]
+        // Custom catalogue items are authored in English only. Fill any missing
+        // field per item from English so another locale never shows "Item #ID".
+        let english = language?.lowercased().hasPrefix("en") == true ? [:] : (Self.load(resources, language: "en") ?? [:])
+        self.itemInfosByID = primary.merging(english) { local, fallback in
+            ItemInfo(unidentifiedItemName: Self.nonEmpty(local.unidentifiedItemName) ?? fallback.unidentifiedItemName,
+                     unidentifiedItemDescription: Self.nonEmpty(local.unidentifiedItemDescription) ?? fallback.unidentifiedItemDescription,
+                     identifiedItemName: Self.nonEmpty(local.identifiedItemName) ?? fallback.identifiedItemName,
+                     identifiedItemDescription: Self.nonEmpty(local.identifiedItemDescription) ?? fallback.identifiedItemDescription)
         }
+    }
 
-        do {
-            let decoder = JSONDecoder()
-            let data = try Data(contentsOf: url)
-            self.itemInfosByID = try decoder.decode([Int : ItemInfo].self, from: data)
-        } catch {
-            self.itemInfosByID = [:]
-        }
+    private static func nonEmpty(_ value: String?) -> String? {
+        value.flatMap { $0.isEmpty ? nil : $0 }
+    }
+
+    private static func load(_ resources: Bundle, language: String) -> [Int : ItemInfo]? {
+        guard let directory = resources.url(forResource: language, withExtension: "lproj"),
+              let url = Bundle(url: directory)?.url(forResource: "ItemInfo", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return nil }
+        return try? JSONDecoder().decode([Int : ItemInfo].self, from: data)
     }
 
     public func localizedIdentifiedItemName(forItemID itemID: Int) -> String? {

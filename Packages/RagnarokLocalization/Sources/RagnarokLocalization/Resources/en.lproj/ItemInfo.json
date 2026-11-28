@@ -117784,5 +117784,25 @@
     "unidentifiedItemName": "Lunatic Egg and Carrot Juice",
     "identifiedItemDescription": "Hunter-themed companion: existing Lunatic egg + 50 Carrot Juice. Existing pet bonuses only: Critical+2/BaseATK+2 at Cordial, +3/+3 at Loyal. Priest theme uses the same Poring Starter SKU, without a duplicated offer.\r\nFixed contents. Confirmation required; no random item selection.",
     "unidentifiedItemDescription": "Fixed-content pack."
+  },
+  "0016819": {
+    "identifiedItemName": "Abrasive Box(5)",
+    "unidentifiedItemName": "Abrasive Box(5)"
+  },
+  "0019843": {
+    "identifiedItemName": "Costume Kitty Band",
+    "unidentifiedItemName": "Costume Kitty Band"
+  },
+  "0019578": {
+    "identifiedItemName": "Costume Googles",
+    "unidentifiedItemName": "Costume Googles"
+  },
+  "0020764": {
+    "identifiedItemName": "Costume Fallen Angel Wing",
+    "unidentifiedItemName": "Costume Fallen Angel Wing"
+  },
+  "0019844": {
+    "identifiedItemName": "Costume Turban",
+    "unidentifiedItemName": "Costume Turban"
   }
 }
