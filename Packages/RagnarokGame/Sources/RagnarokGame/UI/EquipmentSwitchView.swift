@@ -17,9 +17,11 @@ struct EquipmentSwitchView: View {
                                     Spacer()
                                     if session.equipmentSwitch.entries[item.index] != nil {
                                         Button("Remove") { session.changeSwitchEquipment(index: item.index, remove: true) }
+                                            .gameButtonFrame(width: 88)
                                     } else {
                                         Button("Add") { session.changeSwitchEquipment(index: item.index, remove: false) }
                                             .disabled(item.isEquipped || item.location.isEmpty)
+                                            .gameButtonFrame(width: 88)
                                     }
                                 }.frame(minHeight: 44)
                                 Divider()
@@ -29,7 +31,7 @@ struct EquipmentSwitchView: View {
                     if let message = session.equipmentSwitch.message { Text(message) }
                     Button("Switch equipment", action: session.requestEquipmentSwitch)
                         .disabled(session.equipmentSwitch.entries.isEmpty || session.equipmentSwitch.pending != nil)
-                        .frame(minHeight: 44)
+                        .gameButtonFrame()
                 }.buttonStyle(.game).font(.game(size: 13)).padding(10)
             }
         }

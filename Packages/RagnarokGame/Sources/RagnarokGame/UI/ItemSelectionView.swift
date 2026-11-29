@@ -45,7 +45,7 @@ struct ItemSelectionView: View {
                             }
                         }
                     }
-                    Button("Close", action: session.closeItemSelection).buttonStyle(.game).frame(minHeight: 44)
+                    Button("Close", action: session.closeItemSelection).buttonStyle(.game).gameButtonFrame()
                 }.font(.game(size: 13)).padding(10)
             }
         }

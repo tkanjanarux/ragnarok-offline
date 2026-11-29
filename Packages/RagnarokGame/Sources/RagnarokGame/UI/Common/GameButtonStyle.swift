@@ -22,6 +22,15 @@ struct GameButtonStyle: ButtonStyle {
     }
 }
 
+extension View {
+    /// GameButtonStyle fills every size it is offered, so a game button inside a
+    /// stack or inset must get its own size: a fixed height (touch target) and a
+    /// fixed width, or `nil` to fill the available width on purpose.
+    func gameButtonFrame(width: CGFloat? = nil, height: CGFloat = 44) -> some View {
+        frame(width: width, height: height)
+    }
+}
+
 extension ButtonStyle where Self == GameButtonStyle {
     static var game: GameButtonStyle {
         GameButtonStyle()

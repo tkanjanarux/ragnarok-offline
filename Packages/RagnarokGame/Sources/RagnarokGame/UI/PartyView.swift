@@ -37,7 +37,7 @@ struct PartyView: View {
                     toolbar("mesbtn_05", label: "Expel from party", disabled: !canKick) { confirmKick = true }
                     toolbar("mesbtn_09", label: "Leave Party", disabled: session.party.members.isEmpty) { confirmLeave = true }
                     Button("Companions") { showCompanions = true }
-                        .font(.game(size: 11)).buttonStyle(.game).frame(minHeight: 44)
+                        .font(.game(size: 11)).buttonStyle(.game).gameButtonFrame(width: 96)
                     Spacer()
                 }
                 .frame(height: 44)

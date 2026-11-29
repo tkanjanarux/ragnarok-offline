@@ -59,7 +59,7 @@ struct EquipmentView: View {
         .frame(width: 320)
         .safeAreaInset(edge: .bottom) {
             Button("Equipment switch") { playSession.equipmentSwitch.visible = true }
-                .buttonStyle(.game).frame(minHeight: 44)
+                .buttonStyle(.game).gameButtonFrame(width: 160)
         }
         .task {
             characterAnimation = await gameSession.characterAnimation(for: playSession.character)

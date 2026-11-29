@@ -32,7 +32,7 @@ struct RefineView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("\(name(Int(material.id))) · \(material.chance)% · \(material.zeny) Zeny")
                                 Button("Refine") { confirming = material.id }
-                                    .buttonStyle(.game).frame(minHeight: 44)
+                                    .buttonStyle(.game).gameButtonFrame(width: 120)
                                     .disabled(session.refine.pending != nil || !canPay(material))
                             }
                         }
