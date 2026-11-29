@@ -59,8 +59,13 @@ struct InventoryView: View {
             }
 
             ShortcutBarView()
-            Button("Cart") { playSession.cart.visible = true }
-                .buttonStyle(.game).frame(minHeight: 44)
+            // Only characters with an active cart (server sent cart info) get this entry.
+            // GameButtonStyle fills all offered space, so the button needs its own size.
+            if playSession.cart.showsInventoryEntry {
+                Button("Cart") { playSession.cart.visible = true }
+                    .buttonStyle(.game)
+                    .frame(width: 120, height: 44)
+            }
         }
         .shortcutDragContainer()
         .animation(.easeInOut(duration: 0.25), value: selectedItem)

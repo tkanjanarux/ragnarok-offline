@@ -22,6 +22,9 @@ struct CartState {
     }
     var pending: Transfer?
 
+    /// The inventory shows a Cart entry only after the server reports an active cart.
+    var showsInventoryEntry: Bool { available }
+
     mutating func receiveCount(_ packet: PACKET_ZC_NOTIFY_CARTITEM_COUNTINFO) {
         available = true
         count = Int(packet.curCount); capacity = Int(packet.maxCount)

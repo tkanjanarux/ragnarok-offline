@@ -373,6 +373,15 @@ struct ItemFoundationTests {
         #expect(inventory.items[2]?.refineLevel == 9 && inventory.items[2]?.isIdentified == true)
     }
 
+    @Test func inventoryCartEntryOnlyForActiveCart() {
+        var cart = CartState()
+        #expect(cart.showsInventoryEntry == false) // e.g. Hunter without a cart
+        var info = PACKET_ZC_NOTIFY_CARTITEM_COUNTINFO()
+        info.curCount = 0; info.maxCount = 100; info.curWeight = 0; info.maxWeight = 8000
+        cart.receiveCount(info)
+        #expect(cart.showsInventoryEntry == true)
+    }
+
     @Test func cartTransferWaitsForBothSidesAndIgnoresUnrelatedEvents() {
         var cart = CartState()
         cart.pending = .init(toCart: true, index: 7, itemID: 501, amount: 3)
