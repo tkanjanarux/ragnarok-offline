@@ -28,7 +28,7 @@ struct ChatBoxView: View {
 
     static let perMessageHeight: CGFloat = 14
     static let messageHeaderHeight: CGFloat = 22
-    static let chatInputHeight: CGFloat = 44
+    static let chatInputHeight: CGFloat = 28 // original RO chat input row
 
     static func contentHeight(for viewStyle: ViewStyle) -> CGFloat {
         switch viewStyle {
@@ -114,7 +114,7 @@ struct ChatBoxView: View {
                 } label: {
                     Text(playSession.social.channel == .whisper ? playSession.social.recipient : playSession.social.channel.rawValue)
                         .font(.game(size: 11)).foregroundStyle(.white).lineLimit(1)
-                        .frame(width: 60, height: 44)
+                        .frame(width: 60, height: ChatBoxView.chatInputHeight)
                         .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
