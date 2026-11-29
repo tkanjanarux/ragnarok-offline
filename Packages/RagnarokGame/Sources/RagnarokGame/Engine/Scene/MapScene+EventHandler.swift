@@ -250,6 +250,10 @@ extension MapScene {
             gamepadObjectInvalidated(objectID)
         }
         if let mapObject = objects[objectID] {
+            // Show the ice block once when an object becomes frozen (Frost Diver, Storm Gust).
+            if bodyState == .freeze && mapObject.bodyState != .freeze {
+                onEffectSpawned(effectID: .ef_frostdiver2, objectID: objectID)
+            }
             mapObject.bodyState = bodyState
             mapObject.healthState = healthState
             mapObject.effectState = effectState
