@@ -6,6 +6,7 @@
 //
 
 import Metal
+import RagnarokConstants
 import RagnarokFileFormats
 import RagnarokShaders
 import RagnarokSprite
@@ -106,7 +107,8 @@ struct SpriteFrameResolver {
                     partScale: partScale,
                     width: image.width,
                     height: image.height,
-                    opacity: object.opacity
+                    opacity: object.opacity,
+                    tint: BodyStateTint.color(for: object.bodyState)
                 )
                 resolvedLayers.append(
                     ResolvedLayer(
@@ -208,7 +210,8 @@ struct SpriteFrameResolver {
         partScale: Float,
         width: Int,
         height: Int,
-        opacity: Float
+        opacity: Float,
+        tint: SIMD3<Float> = [1, 1, 1]
     ) -> [SpriteVertex] {
         let cx = Float(layer.offset.x + parentOffset.x) * partScale
         let cy = Float(layer.offset.y + parentOffset.y) * partScale
@@ -227,9 +230,9 @@ struct SpriteFrameResolver {
         }
 
         let color = SIMD4<Float>(
-            Float(layer.color.red) / 255,
-            Float(layer.color.green) / 255,
-            Float(layer.color.blue) / 255,
+            Float(layer.color.red) / 255 * tint.x,
+            Float(layer.color.green) / 255 * tint.y,
+            Float(layer.color.blue) / 255 * tint.z,
             Float(layer.color.alpha) / 255 * opacity
         )
 
@@ -248,3 +251,4 @@ struct SpriteFrameResolver {
         ]
     }
 }
+
